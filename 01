@@ -1,0 +1,68 @@
+import java.util.Scanner;
+
+public class StringFunctions {
+
+    static Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        String input = readValidString();
+
+        System.out.println("Оберіть дію:");
+        System.out.println("2 - Перевернути всю строку");
+        System.out.println("3 - Перевернути кожне слово окремо");
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice == 2) {
+            System.out.println("Результат: " + reverseString(input));
+        } else if (choice == 3) {
+            System.out.println("Результат: " + reverseWords(input));
+        } else {
+            System.out.println("Невірний вибір");
+        }
+    }
+
+    public static String readValidString() {
+        while (true) {
+            System.out.print("Введіть строку: ");
+            String input = scanner.nextLine().trim();
+
+            String[] words = input.split("\\s+");
+
+            if (words.length < 2) {
+                System.out.println("Потрібно мінімум 2 слова.");
+                continue;
+            }
+
+            boolean valid = true;
+            for (String word : words) {
+                if (word.length() < 3) {
+                    valid = false;
+                    break;
+                }
+            }
+
+            if (valid) {
+                return input;
+            } else {
+                System.out.println("Кожне слово має містити мінімум 3 символи.");
+            }
+        }
+    }
+
+    public static String reverseString(String str) {
+        return new StringBuilder(str).reverse().toString();
+    }
+
+    public static String reverseWords(String str) {
+        String[] words = str.split("\\s+");
+        StringBuilder result = new StringBuilder();
+
+        for (String word : words) {
+            result.append(new StringBuilder(word).reverse()).append(" ");
+        }
+
+        return result.toString().trim();
+    }
+}
